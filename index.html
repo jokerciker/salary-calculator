@@ -4,44 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Калькулятор смен и зарплаты</title>
+<meta name="theme-color" content="#f4f5f0">
+<meta name="description" content="Калькулятор зарплаты по сменам: часы, чаевые и прогноз на год. Без регистрации.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b513d'/%3E%3Cpath d='M8 24v-6h4v6zm6 0V13h4v11zm6 0V8h4v16z' fill='white'/%3E%3C/svg%3E">
 <style>
-:root{color-scheme:light;--bg:#f5f6f1;--ink:#1d2921;--muted:#536458;--line:#d8e0d5;--card:#fff;--green:#184e3b;--soft:#e8f3e9;--blue:#284e79;--violet:#604887;font:16px/1.45 system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}main{max-width:1024px;margin:auto;padding:32px 20px 54px}header{margin-bottom:22px}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.05;letter-spacing:-.045em}h2{font-size:1.42rem;letter-spacing:-.022em}h3{font-size:1rem}p+ p{margin-top:7px}.eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--green);margin-bottom:8px}.muted,.hint{color:var(--muted);font-size:.88rem}.lead{margin-top:8px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:15px}.row,.fields,.metrics,.mode,.calendarEdit{display:flex;align-items:flex-end;gap:11px;flex-wrap:wrap}.between{justify-content:space-between}.top-gap{margin-top:13px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field>span{font-weight:650;font-size:.85rem}input,select,button{font:inherit;min-height:43px;border-radius:9px}input,select{border:1px solid #9aaa9b;background:#fff;padding:8px 9px;color:var(--ink);max-width:100%}input[type=number]{width:116px}.year{width:104px!important}button{border:1px solid var(--line);background:#fff;padding:8px 12px;color:var(--ink);cursor:pointer}button:hover{border-color:var(--green)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #6a8fb5;outline-offset:2px}button.primary,button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}button:disabled{opacity:.55;cursor:default}.metrics{margin:13px 0;align-items:stretch}.metric{flex:1 1 154px;background:var(--soft);border-radius:10px;padding:10px 12px}.metric span{display:block;font-size:.79rem;color:#3b5544}.metric strong{display:block;font-size:clamp(1.18rem,3vw,1.66rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px}.month{text-align:left;min-width:0;padding:9px 10px}.month strong,.month small{display:block;overflow-wrap:anywhere}.month small{font-size:.78rem;opacity:.85}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0}.dayhead{text-align:center;font-size:.74rem;color:var(--muted)}.day{min-width:0;padding:4px 2px;min-height:49px;line-height:1.05;font-weight:650}.day small{display:block;font-size:.63rem;margin-top:4px}.day[data-kind=AA]{box-shadow:inset 0 -3px #4ba978}.day[data-kind=EE]{box-shadow:inset 0 -3px #6387ab}.day[data-kind=DD]{box-shadow:inset 0 -3px #987bc1}.soft{border-radius:12px;background:#f5f8f4;padding:12px}.editor{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.mode button{font-size:.88rem}.hour-grid{display:grid;grid-template-columns:minmax(46px,auto) minmax(95px,125px) minmax(95px,125px);gap:7px;align-items:center}.hour-grid input{width:100%}.hour-grid span{font-size:.79rem;color:var(--muted)}.lineitems{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;margin:10px 0}.lineitems dt,.lineitems dd{margin:0}.lineitems dd{font-variant-numeric:tabular-nums;text-align:right}.lineitems .total{font-weight:780;border-top:1px solid var(--line);padding-top:7px}.negative{color:#9a3026}.positive{color:var(--green)}details{margin-top:15px}summary{cursor:pointer;font-weight:650}a{color:#175440}footer{margin-top:18px}.hide,[hidden]{display:none!important}@media(max-width:565px){main{padding:22px 10px 35px}.panel{padding:13px}.months{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.month{padding:7px 5px}.month small{font-size:.72rem}.fields{gap:8px}.metric{flex-basis:125px}.row.between{align-items:flex-start}.calendarEdit{gap:7px}}
-
-.month-key{display:flex;flex-wrap:wrap;gap:5px 16px;margin-top:11px;font-size:.8rem;color:var(--muted)}.month-key b{color:var(--ink)}.month strong{font-size:.87rem;line-height:1.13;margin-bottom:5px}.month .amount{display:block;font-size:.95rem;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}.month .tips{margin-top:3px;font-size:.8rem;color:var(--green);opacity:1;font-variant-numeric:tabular-nums}.month[aria-pressed=true] .tips{color:#d0f1df}.year-chart{--without:#376653;--with:#96caa9}.chart-legend{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:9px;color:var(--muted);font-size:.83rem}.chart-legend span{display:inline-flex;align-items:center;gap:6px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--without)}.dot.tip{background:var(--with);border:1px solid #4d8464}.chart-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:9px}.plot{background:transparent!important;color:var(--ink)!important;border:none;padding:0;min-width:0;text-align:center;border-radius:8px;font-size:.72rem}.plot:hover,.plot[aria-pressed=true]{background:var(--soft)!important}.bararea{height:clamp(95px,29vw,165px);display:flex;align-items:flex-end;justify-content:center;background:repeating-linear-gradient(to top,#dfe8df 0px,#dfe8df 1px,transparent 1px,transparent 25%);border-bottom:1px solid #adbfae;position:relative}.bar{width:min(72%,34px);overflow:hidden;min-height:0;background:var(--without);border-radius:5px 5px 0 0;display:flex;align-items:flex-start}.bar .tip-fill{display:block;width:100%;background:var(--with)}.chart-label{display:block;padding:4px 0 6px;text-transform:lowercase}.chart-readout{margin-top:7px;min-height:2.5em}.visnote{margin-top:4px}
-@media(max-width:565px){.month strong{font-size:.75rem}.month .amount{font-size:.89rem}.month .tips{font-size:.75rem}.month-key{font-size:.75rem}.chart-grid{gap:1px}.plot{font-size:.61rem}}
-@media(max-width:350px){.month .amount{font-size:.8rem}.plot{font-size:.57rem}.chart-legend{font-size:.78rem}}
+:root{color-scheme:light;--bg:#f4f5f0;--ink:#172921;--muted:#4c6055;--line:#d6ded5;--green:#1b513d;--soft:#e8f0e8;--white:#fff;font:16px/1.45 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}main{max-width:860px;margin:auto;padding:32px 20px 44px}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.85rem,5vw,2.9rem);line-height:1.1;letter-spacing:-.045em}h2{font-size:1.33rem;letter-spacing:-.025em}h3{font-size:1rem}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.lead{margin-top:4px}
+.panel,.help{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:12px}.row,.fields,.calendarEdit{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row{align-items:center}.between{justify-content:space-between}.top-gap{margin-top:12px}.muted,.hint{font-size:.84rem;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}.field>span{font-size:.82rem;font-weight:630}input,select,button{font:inherit;color:inherit;min-height:44px;border-radius:8px}input,select{max-width:100%;border:1px solid #99aa9d;background:#fff;padding:7px 9px}input[type=number]{width:112px}.year{width:80px!important}.year-field{flex:none}.year-field>span{color:var(--muted)}
+button{border:1px solid var(--line);background:#fff;padding:7px 10px;cursor:pointer}button:hover{border-color:var(--green)}:focus-visible{outline:2px solid #23688e;outline-offset:2px}button.primary{background:var(--green);color:#fff;border-color:var(--green)}button:disabled{opacity:.55;cursor:default}
+.month-key{font-size:.78rem;color:var(--muted);margin-top:4px}.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:11px}.month{text-align:left;min-width:0;padding:8px 9px;min-height:71px}.month[aria-pressed=true],.day[aria-pressed=true]{background:var(--soft);border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}.month strong,.month .amount,.month .tips{display:block;overflow-wrap:anywhere}.month strong{font-size:.76rem;margin-bottom:4px}.month .amount{font-weight:750;font-size:.9rem;line-height:1.15}.month .tips{font-size:.75rem;color:var(--green)}.month .amount,.month .tips,.amounts{font-variant-numeric:tabular-nums}.month[data-empty=true] .amount,.month[data-empty=true] .tips{color:var(--muted)}
+.month-heading{display:flex;justify-content:space-between;align-items:start;gap:8px;flex-wrap:wrap}.month-result{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:3px 12px;padding:10px 12px;margin-top:12px;background:var(--soft);border-radius:9px}.month-result strong{font-size:1.32rem;overflow-wrap:anywhere;min-width:0}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;background:var(--bg);border-radius:10px;max-width:380px}.mode button{border:1px solid transparent;background:transparent;font-size:.86rem;font-weight:650}.mode button[aria-pressed=true]{background:#fff;border-color:var(--line);color:var(--green)}
+.hour-grid{max-width:420px;display:grid;grid-template-columns:minmax(38px,.58fr) minmax(0,1fr) minmax(0,1fr);gap:6px 10px;align-items:center}.hour-grid input{width:100%;min-width:0}.hour-grid span{font-size:.77rem;color:var(--muted)}.hour-grid strong{font-size:.86rem}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:9px 0;max-width:520px}.dayhead{text-align:center;font-size:.74rem;color:var(--muted)}.day{min-width:0;padding:3px 1px;line-height:1.1;font-weight:650}.day small{display:block;font-size:.62rem;margin-top:4px;color:var(--green)}.day[data-kind]:not([data-kind=""]){border-bottom:2px solid #6d987d}.soft{border-radius:9px;background:var(--bg);padding:11px}.calendarEdit{align-items:end}.calendarEdit input{width:100%}.calendarEdit .field{flex:1 1 86px}.calendarEdit button{flex:1 1 auto}
+details>summary{min-height:44px;display:list-item;align-content:center;cursor:pointer;font-size:.88rem;font-weight:650}details>summary::marker{color:var(--green)}.section-detail{border-top:1px solid var(--line)}.section-detail:first-of-type{margin-top:10px}.section-detail[open]{padding-bottom:10px}.lineitems{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:5px 10px;margin:4px 0 0;font-size:.88rem}.lineitems dt,.lineitems dd{margin:0}.lineitems dd{text-align:right;overflow-wrap:anywhere}.negative{color:#942e25}.positive{color:var(--green)}.help{padding-block:0}.help[open]{padding-bottom:12px}.help p+p{margin-top:5px}#storage:not(:empty){margin-top:10px;color:#942e25}
+.year-chart{--without:#376653;--with:#a7cbb0}.year-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}.metric{border-top:1px solid var(--line);padding-top:6px}.metric span{display:block;color:var(--muted);font-size:.76rem}.metric strong{display:block;font-size:clamp(.9rem,2.6vw,1.2rem);overflow-wrap:anywhere}.chart-legend{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:.78rem}.chart-legend span{display:inline-flex;align-items:center;gap:5px}.dot{width:9px;height:9px;border-radius:2px;background:var(--without)}.dot.tip{background:var(--with);border:1px solid #537c61}.chart-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin-top:6px}.plot{border:0;padding:0;min-width:0;border-radius:6px;font-size:.71rem}.plot:hover,.plot[aria-pressed=true]{background:var(--soft)}.bararea{height:clamp(78px,24vw,142px);display:flex;align-items:flex-end;justify-content:center;background:repeating-linear-gradient(to top,#dce5dc 0,#dce5dc 1px,transparent 1px,transparent 25%);border-bottom:1px solid #adbfae}.bar{width:min(74%,33px);overflow:hidden;background:var(--without);border-radius:3px 3px 0 0;display:flex;align-items:flex-start}.tip-fill{display:block;width:100%;background:var(--with)}.chart-label{display:block;padding:4px 0}.chart-readout{margin-top:7px}
+[hidden]{display:none!important}
+@media(max-width:580px){main{padding:18px 9px 28px}.panel,.help{padding-inline:9px}.panel{padding-block:12px}.months{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.month{padding:6px 7px;min-height:60px}.month .amount{font-size:.85rem}.chart-grid{gap:0}.plot{font-size:.61rem}.year-totals{gap:6px}.metric span{font-size:.72rem}}
+@media(max-width:350px){header{gap:7px}h1{font-size:1.63rem}.year{width:72px!important}.month{padding-inline:5px}.plot{font-size:.55rem}}
 </style>
 </head>
 <body><main>
-<header><div class="eyebrow">Рабочий калькулятор</div><h1>Смены и зарплата</h1><p class="lead muted">Посчитай месяц по часам или по календарю. Сравни план с выплатой и оцени доход за год.</p></header>
+<header><div><h1>Смены и зарплата</h1><p class="lead muted">Учёт часов и чаевых</p></div>
+<label class="field year-field"><span>Год</span><input class="year" id="year" type="number" inputmode="numeric" min="2000" max="2099" step="1"></label></header>
 <section class="panel" aria-labelledby="year-title">
-<div class="row between"><h2 id="year-title">Календарь на год</h2><div class="fields">
-<label class="field"><span>Год</span><input class="year" id="year" type="number" inputmode="numeric" min="2000" max="2099" step="1"></label>
-<label class="field"><span>Обозначение</span><select id="unit"><option value="тг">тг · как в оригинале</option><option value="₽">₽ · рубли</option><option value="₸">₸ · тенге</option></select></label>
-</div></div>
-<div class="metrics" aria-live="polite"><div class="metric"><span>План по заполненным месяцам</span><strong id="year-plan">—</strong></div><div class="metric"><span>Факт за год</span><strong id="year-actual">—</strong></div><div class="metric"><span>Примерный итог за 12 месяцев</span><strong id="year-forecast">—</strong></div></div>
-<p id="forecast-note" class="hint"></p>
-<div class="month-key"><b>Верхняя цифра: зарплата с чаевыми</b><span>Нижняя: из неё чаевые</span></div>
+<h2 id="year-title">Месяцы</h2>
+<p class="month-key">Верхняя сумма — всего. Нижняя — из них чаевые.</p>
 <div id="months" class="months" aria-label="Месяцы года"></div>
 </section>
 
 <section class="panel" aria-labelledby="month-name">
-<div class="row between"><h2 id="month-name"></h2><span id="month-hours" class="muted"></span></div>
+<div class="month-heading"><h2 id="month-name" tabindex="-1"></h2><span id="month-hours" class="muted"></span></div>
+<div class="month-result amounts"><span>Расчёт за месяц</span><strong id="pay-total">—</strong></div>
 <div class="fields top-gap">
 <label class="field"><span>Категория</span><select id="category"></select></label>
 <label class="field"><span>Коэффициент чаевых</span><input id="coefficient" type="number" min="0" max="10000" step="any" inputmode="decimal" placeholder="19"></label>
 </div>
-<p class="hint top-gap">Настройки этих полей действуют только на выбранный месяц. Как в оригинале, пустой или нулевой коэффициент означает 19.</p>
-<div class="mode top-gap" aria-label="Откуда берём часы"><button id="mode-hours" type="button">Итоги по часам</button><button id="mode-calendar" type="button">Смены по дням</button></div>
+
+<div class="mode top-gap" aria-label="Откуда берём часы"><button id="mode-hours" type="button">Часы за месяц</button><button id="mode-calendar" type="button">Смены по дням</button></div>
 <div id="hour-panel" class="top-gap">
-<p class="hint">Обычные часы указывай без праздничных. В сумме для чаевых учитываются оба вида часов.</p>
+
 <div id="hour-fields" class="hour-grid top-gap">
 <span>Смена</span><span>Обычные часы</span><span>Праздничные часы</span>
 </div>
 </div>
 <div id="day-panel" class="top-gap" hidden>
-<p class="hint">Выбери дату, укажи смену и часы. Календарь с итогами по часам не суммируется: в расчёт идёт выбранный режим.</p>
+<p class="hint">Нажмите на дату, чтобы добавить смену.</p>
 <div id="days" class="calendar" aria-label="Дни месяца"></div>
 <form id="day-form" class="soft" hidden>
 <h3 id="day-title"></h3>
@@ -50,20 +60,27 @@
 <label class="field"><span>Обычные часы</span><input id="day-hours" type="number" min="0" max="24" step="any" inputmode="decimal" required></label>
 <label class="field"><span>Праздничные часы</span><input id="day-holiday" type="number" min="0" max="24" step="any" inputmode="decimal" required></label>
 <button class="primary">Сохранить день</button><button id="clear-day" type="button">Убрать смену</button>
-</div><p id="day-note" class="hint"></p>
+</div><p id="day-note" class="hint" role="status"></p>
 </form>
 </div>
-<div class="editor">
-<h3>Как получилась сумма</h3>
-<dl class="lineitems" aria-live="polite"><dt>Оплата обычных часов</dt><dd id="pay-base"></dd><dt>Доплата за EE и DD</dt><dd id="pay-night"></dd><dt>Праздничные часы</dt><dd id="pay-holiday"></dd><dt>Чаевые</dt><dd id="pay-tips"></dd><dt id="round-label" hidden>Округление</dt><dd id="pay-round" hidden></dd><dt class="total">План за месяц</dt><dd id="pay-total" class="total"></dd></dl>
-<div class="fields top-gap"><label class="field"><span>Факт · получено за месяц</span><input id="actual" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" placeholder="Не введён"></label><div><strong id="delta">—</strong><p class="hint">Факт минус план</p></div></div>
-</div>
+<details class="section-detail"><summary>Из чего складывается сумма</summary>
+<dl class="lineitems amounts"><dt>Обычные часы</dt><dd id="pay-base"></dd><dt>Доплата за EE и DD</dt><dd id="pay-night"></dd><dt>Праздничные часы</dt><dd id="pay-holiday"></dd><dt>Чаевые</dt><dd id="pay-tips"></dd><dt id="round-label" hidden>Округление</dt><dd id="pay-round" hidden></dd></dl>
+</details>
+<details class="section-detail" id="actual-details"><summary id="actual-label">Записать выплату</summary>
+<div class="fields"><label class="field"><span>Получено за месяц</span><input id="actual" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" placeholder="Не введено"></label><div id="delta-box" hidden><p class="hint">Разница с расчётом</p><strong id="delta">—</strong></div></div>
+</details>
 </section>
-<details class="panel"><summary>Формулы и хранение данных</summary><p class="hint top-gap">Ставки, баллы и коэффициенты перенесены без изменений. EE и DD считаются одинаково, как раньше. План месяца округляется до сотых после сложения начислений; годовой план складывается из месячных итогов. Обозначение валюты меняет только подпись, не сумму. Расчёт оценочный, это не расчётный лист работодателя.</p><p class="hint">Введённые часы и выплаты не отправляются на сервер. Записи сохраняются только в этом браузере и не переносятся автоматически на другое устройство.</p></details>
-<footer id="storage" class="hint" role="status"></footer>
+<details class="help"><summary>Настройки и правила расчёта</summary>
+<div class="fields"><label class="field"><span>Валюта отображения</span><select id="unit"><option value="тг">тг</option><option value="₽">₽</option><option value="₸">₸</option></select></label></div>
+<p class="hint top-gap">Валюта меняет подпись, а не сумму. По умолчанию коэффициент чаевых — 19, в том числе при пустом поле или нуле.</p>
+<p class="hint">Рабочие и праздничные часы вводятся отдельно. В расчёт включаются либо часы за месяц, либо смены по дням. Премии и отпускные не учитываются.</p>
+<p class="hint">Это ориентир, а не расчётный лист. Часы и выплаты остаются в этом браузере и не видны тем, кому вы отправите ссылку.</p>
+</details>
+<p id="storage" class="hint" role="status"></p>
 <section class="panel year-chart" aria-labelledby="chart-title">
-<h2 id="chart-title">График зарплаты за год</h2>
-<p class="hint visnote">Столбец — вся расчётная зарплата за месяц; светлая часть — чаевые. Пустые месяцы не прогнозируются на графике.</p>
+<h2 id="chart-title">Доход за год</h2>
+<div class="year-totals amounts"><div class="metric"><span>По расчёту</span><strong id="year-plan">—</strong></div><div class="metric"><span>Получено</span><strong id="year-actual">—</strong></div><div class="metric"><span>Оценка за год</span><strong id="year-forecast">—</strong></div></div>
+<p id="forecast-note" class="hint"></p>
 <div class="chart-legend"><span><i class="dot" aria-hidden="true"></i>Оплата без чаевых</span><span><i class="dot tip" aria-hidden="true"></i>Чаевые</span></div>
 <div id="chart" class="chart-grid" aria-label="График расчётной зарплаты по месяцам"></div>
 <p id="chart-readout" class="hint chart-readout" aria-live="polite"></p>
@@ -128,7 +145,7 @@ const currentYear=()=>data.years[Y]||{};
 const current=()=>currentYear()[M]||P.blankMonth();
 const save=()=>{
   try{localStorage.setItem(key,JSON.stringify(data));storageOK=true;}catch{storageOK=false;}
-  q('storage').textContent=storageOK?'Данные сохраняются в этом браузере.':'Браузер не сохранил запись. Данные останутся только до закрытия страницы.';
+  q('storage').textContent=storageOK?'':'Браузер не сохранил запись. Данные останутся только до закрытия страницы.';
 };
 const update=(fn)=>{
   const m=current(); fn(m);
@@ -142,7 +159,7 @@ const compact=x=>x==null?'—':hourFormat.format(x/100);
 const btn=(id,pressed)=>'<button type="button" class="month" data-month="'+id+'" aria-pressed="'+pressed+'"><strong>'+names[id]+'</strong><span class="amount">—</span><small class="tips">—</small></button>';
 function chartReadout(){
  const g=chartMonth==null?null:chartEntries[chartMonth];
- const hint=chartMonth==null?(chartEntries.some(x=>x.plan!=null)?'Нажми на месяц, чтобы увидеть суммы.':'Заполни хотя бы один месяц — появятся столбцы.'):
+ const hint=chartMonth==null?(chartEntries.some(x=>x.plan!=null)?'Нажмите на столбец, чтобы увидеть суммы.':'График появится после ввода часов.'):
     g.plan==null?names[chartMonth]+': нет расчёта.':names[chartMonth]+': всего '+cash(g.plan)+' · из них чаевые '+cash(g.tips)+'.';
  q('chart-readout').textContent=hint;
  for(const b of q('chart').children)b.setAttribute('aria-pressed',Number(b.dataset.chartMonth)===chartMonth?'true':'false');
@@ -153,7 +170,9 @@ function paintChart(entries){
  const sig=JSON.stringify([Y,data.unit,entries.map(x=>[x.plan,x.tips])]);
  if(sig===chartSignature)return;
  chartSignature=sig;
- q('chart-title').textContent='График зарплаты · '+Y;
+ q('chart-title').textContent='Доход за '+Y+' год';
+ q('chart').hidden=!entries.some(x=>x.plan!=null);
+ q('chart').previousElementSibling.hidden=q('chart').hidden;
  q('chart').innerHTML=entries.map((x,i)=>{
     const ht=(x.plan??0)*100/max,share=x.plan?x.tips*100/x.plan:0;
     const desc=x.plan==null?'нет расчёта':'зарплата '+cash(x.plan)+', чаевые '+cash(x.tips);
@@ -173,13 +192,16 @@ function summary(){
  q('year-plan').textContent=cash(y.planCount?y.plan:null);
  q('year-actual').textContent=cash(y.actualCount?y.actual:null);
  q('year-forecast').textContent=cash(y.forecast);
- q('forecast-note').textContent=y.knownCount===0?'Заполни хотя бы один месяц. Прогноз не учитывает отпускные, премии и другие выплаты, которых нет в исходной формуле.':
-   'Данные есть за '+y.knownCount+' из 12 мес. Для заполненных месяцев берём факт, где он указан, иначе план. '+(y.knownCount<12?'Остальные месяцы оценены по среднему заполненных.':'Пустых месяцев нет.');
- for(const k of ['base','night','holiday','tips','total'])q('pay-'+k).textContent=cash(p[k]);
+ q('forecast-note').textContent=y.knownCount===0?'Для оценки нужен хотя бы один месяц.':
+   'Данные за '+y.knownCount+' из 12 мес. '+(y.knownCount<12?'Пустые месяцы оценены по среднему. ':'')+'Выплаты имеют приоритет над расчётом.';
+ for(const k of ['base','night','holiday','tips'])q('pay-'+k).textContent=cash(p[k]);
+ q('pay-total').textContent=cash(p.hours?p.total:null);
  q('round-label').hidden=q('pay-round').hidden=!p.round;
  q('pay-round').textContent=signed(p.round);
- q('month-hours').textContent=hourFormat.format(p.hours)+' ч учтено';
+ q('month-hours').textContent=p.hours?hourFormat.format(p.hours)+' ч':'';
  const a=m.actual==null?null:Math.round(P.n(m.actual)*100),delta=a==null||!p.hours?null:a-p.total;
+ q('actual-label').textContent=a==null?'Записать выплату':'Получено: '+cash(a);
+ q('delta-box').hidden=delta==null;
  q('delta').textContent=signed(delta);q('delta').className=delta<0?'negative':delta>0?'positive':'';
  const savedMonths=currentYear();
  const cards=y.entries.map((x,i)=>({plan:x.plan,tips:x.plan==null?null:P.month(savedMonths[i]||P.blankMonth()).tips}));
@@ -188,6 +210,7 @@ function summary(){
  }
  for(const [i,x] of cards.entries()){
   const b=q('months').children[i];
+  b.dataset.empty=String(x.plan==null);
   b.setAttribute('aria-pressed',i===M?'true':'false');
   b.querySelector('.amount').textContent=compact(x.plan);
   b.querySelector('.tips').textContent=compact(x.tips);
@@ -217,20 +240,20 @@ function show(){
  q('year').value=Y;q('unit').value=data.unit;q('month-name').textContent=names[M]+' '+Y;
  q('category').value=P.rates[m.category]?m.category:'TR1';
  q('coefficient').value=numVal(m.coefficient);
- q('actual').value=numVal(m.actual);
+ q('actual').value=numVal(m.actual);q('actual-details').open=false;
  q('mode-hours').setAttribute('aria-pressed',!cal);q('mode-calendar').setAttribute('aria-pressed',cal);
  q('hour-panel').hidden=cal;q('day-panel').hidden=!cal;q('day-form').hidden=true;day=null;
  for(const s of P.shifts)for(const k of ['h','p'])q(s+'-'+k).value=m.rows?.[s]?.[k]||'';
  if(cal)drawDays();summary();
 }
-q('months').addEventListener('click',e=>{const b=e.target.closest('[data-month]');if(b){M=+b.dataset.month;show();}});
+q('months').addEventListener('click',e=>{const b=e.target.closest('[data-month]');if(b){M=+b.dataset.month;show();q('month-name').focus({preventScroll:true});q('month-name').scrollIntoView({block:'start'});}});
 q('year').addEventListener('change',e=>{const v=Number(e.target.value);if(Number.isInteger(v)&&v>=2000&&v<=2099&&Y!==v){Y=v;chartMonth=null;}show();});
 q('unit').addEventListener('change',e=>{if(units.includes(e.target.value)){data.unit=e.target.value;save();summary();}});
 q('category').addEventListener('change',e=>{if(P.rates[e.target.value]){update(m=>m.category=e.target.value);summary();}});
 q('coefficient').addEventListener('input',e=>{if(e.target.validity.valid){update(m=>m.coefficient=e.target.value===''?'':P.n(e.target.value,10000));summary();}});
 q('actual').addEventListener('input',e=>{if(e.target.validity.valid){update(m=>m.actual=e.target.value===''?null:P.n(e.target.value));summary();}});
 for(const v of ['hours','calendar'])q('mode-'+v).addEventListener('click',()=>{if(current().mode!==v){update(m=>m.mode=v);show();}});
-q('days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(b)openDay(+b.dataset.day);});
+q('days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(b){openDay(+b.dataset.day);q('day-shift').focus({preventScroll:true});q('day-form').scrollIntoView({block:'nearest'});}});
 q('day-form').addEventListener('submit',e=>{
  e.preventDefault();if(day==null)return;
  const h=P.n(q('day-hours').value,24),p=P.n(q('day-holiday').value,24),shift=q('day-shift').value;
@@ -239,7 +262,7 @@ q('day-form').addEventListener('submit',e=>{
  update(m=>m.days[day]={h,p,shift});summary();openDay(day);q('day-note').textContent='День сохранён.';
 });
 q('clear-day').addEventListener('click',()=>{if(day!=null){update(m=>delete m.days[day]);summary();openDay(day);q('day-note').textContent='Смена убрана.';}});
-q('storage').textContent=storageOK?'Данные сохраняются в этом браузере.':'Локальное хранилище недоступно.';
+q('storage').textContent=storageOK?'':'Локальное хранилище недоступно.';
 show();
 })();
 </script>

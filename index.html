@@ -1,120 +1,205 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>К</title>
-    <style>
-        body { 
-            font-family: Arial, sans-serif; 
-            max-width: 400px; 
-            margin: 0 auto; 
-            padding: 10px; 
-        }
-        input, select, button { 
-            width: 100%; 
-            padding: 8px; 
-            margin: 5px 0; 
-            box-sizing: border-box; 
-        }
-        button { 
-            background: #4CAF50; 
-            color: white; 
-            border: none; 
-            cursor: pointer; 
-            font-weight: bold;
-        }
-        #result { 
-            margin-top: 15px; 
-            font-size: 16px;
-            padding: 10px;
-            background-color: #f5f5f5;
-            border-radius: 5px;
-        }
-        .c-field {
-            background-color: #fff3cd;
-            border: 1px solid #ffeaa7;
-        }
-        .h-field {
-            background-color: #e3f2fd;
-            border: 1px solid #bbdefb;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор смен и зарплаты</title>
+<style>
+:root{color-scheme:light;--bg:#f5f6f1;--ink:#1d2921;--muted:#536458;--line:#d8e0d5;--card:#fff;--green:#184e3b;--soft:#e8f3e9;--blue:#284e79;--violet:#604887;font:16px/1.45 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}main{max-width:1024px;margin:auto;padding:32px 20px 54px}header{margin-bottom:22px}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.05;letter-spacing:-.045em}h2{font-size:1.42rem;letter-spacing:-.022em}h3{font-size:1rem}p+ p{margin-top:7px}.eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--green);margin-bottom:8px}.muted,.hint{color:var(--muted);font-size:.88rem}.lead{margin-top:8px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:15px}.row,.fields,.metrics,.mode,.calendarEdit{display:flex;align-items:flex-end;gap:11px;flex-wrap:wrap}.between{justify-content:space-between}.top-gap{margin-top:13px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field>span{font-weight:650;font-size:.85rem}input,select,button{font:inherit;min-height:43px;border-radius:9px}input,select{border:1px solid #9aaa9b;background:#fff;padding:8px 9px;color:var(--ink);max-width:100%}input[type=number]{width:116px}.year{width:104px!important}button{border:1px solid var(--line);background:#fff;padding:8px 12px;color:var(--ink);cursor:pointer}button:hover{border-color:var(--green)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #6a8fb5;outline-offset:2px}button.primary,button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}button:disabled{opacity:.55;cursor:default}.metrics{margin:13px 0;align-items:stretch}.metric{flex:1 1 154px;background:var(--soft);border-radius:10px;padding:10px 12px}.metric span{display:block;font-size:.79rem;color:#3b5544}.metric strong{display:block;font-size:clamp(1.18rem,3vw,1.66rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:13px}.month{text-align:left;min-width:0;padding:9px 10px}.month strong,.month small{display:block;overflow-wrap:anywhere}.month small{font-size:.78rem;opacity:.85}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0}.dayhead{text-align:center;font-size:.74rem;color:var(--muted)}.day{min-width:0;padding:4px 2px;min-height:49px;line-height:1.05;font-weight:650}.day small{display:block;font-size:.63rem;margin-top:4px}.day[data-kind=AA]{box-shadow:inset 0 -3px #4ba978}.day[data-kind=EE]{box-shadow:inset 0 -3px #6387ab}.day[data-kind=DD]{box-shadow:inset 0 -3px #987bc1}.soft{border-radius:12px;background:#f5f8f4;padding:12px}.editor{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.mode button{font-size:.88rem}.hour-grid{display:grid;grid-template-columns:minmax(46px,auto) minmax(95px,125px) minmax(95px,125px);gap:7px;align-items:center}.hour-grid input{width:100%}.hour-grid span{font-size:.79rem;color:var(--muted)}.lineitems{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;margin:10px 0}.lineitems dt,.lineitems dd{margin:0}.lineitems dd{font-variant-numeric:tabular-nums;text-align:right}.lineitems .total{font-weight:780;border-top:1px solid var(--line);padding-top:7px}.negative{color:#9a3026}.positive{color:var(--green)}details{margin-top:15px}summary{cursor:pointer;font-weight:650}a{color:#175440}footer{margin-top:18px}.hide,[hidden]{display:none!important}@media(max-width:565px){main{padding:22px 10px 35px}.panel{padding:13px}.months{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.month{padding:7px 5px}.month small{font-size:.72rem}.fields{gap:8px}.metric{flex-basis:125px}.row.between{align-items:flex-start}.calendarEdit{gap:7px}}
+</style>
 </head>
+<body><main>
+<header><div class="eyebrow">Рабочий калькулятор</div><h1>Смены и зарплата</h1><p class="lead muted">Посчитай месяц по часам или по календарю. Сравни план с выплатой и оцени доход за год.</p></header>
+<section class="panel" aria-labelledby="year-title">
+<div class="row between"><h2 id="year-title">Календарь на год</h2><div class="fields">
+<label class="field"><span>Год</span><input class="year" id="year" type="number" inputmode="numeric" min="2000" max="2099" step="1"></label>
+<label class="field"><span>Обозначение</span><select id="unit"><option value="тг">тг · как в оригинале</option><option value="₽">₽ · рубли</option><option value="₸">₸ · тенге</option></select></label>
+</div></div>
+<div class="metrics" aria-live="polite"><div class="metric"><span>План по заполненным месяцам</span><strong id="year-plan">—</strong></div><div class="metric"><span>Факт за год</span><strong id="year-actual">—</strong></div><div class="metric"><span>Примерный итог за 12 месяцев</span><strong id="year-forecast">—</strong></div></div>
+<p id="forecast-note" class="hint"></p>
+<div id="months" class="months" aria-label="Месяцы года"></div>
+</section>
 
-<body>
-    <h2>К</h2>
-    
-    <label for="hours">О:</label>
-    <input type="number" id="hours" placeholder="Ч" min="0" step="0.5">
-    
-    <label for="holidayHours">П:</label>
-    <input type="number" id="holidayHours" class="h-field" placeholder="0" min="0" step="0.5">
-    
-    <label for="category">К:</label>
-    <select id="category">
-        <option value="336,5">TR1</option>
-        <option value="366,7">D3</option>
-        <option value="403,9">D2</option>
-        <option value="444,11">D1</option>
-        <option value="469,12">I3</option>
-        <option value="518,14">I2</option>
-        <option value="598,16">I1</option>
-    </select>
-    
-    <label for="shiftType">Т:</label>
-    <select id="shiftType">
-        <option value="AA">AA</option>
-        <option value="EE">EE</option>
-        <option value="DD">DD</option>
-    </select>
-    
-    <label for="tipsCoefficient">КЧ (19):</label>
-    <input type="number" id="tipsCoefficient" class="c-field" value="19" step="0.01" min="0" placeholder="К">
-    
-    <button onclick="calculate()">Р</button>
-    
-    <div id="result"></div>
-
-    <script>
-        function calculate() {
-            const hours = parseFloat(document.getElementById('hours').value) || 0;
-            const holidayHours = parseFloat(document.getElementById('holidayHours').value) || 0;
-            const [rate, points] = document.getElementById('category').value.split(',').map(Number);
-            const shiftType = document.getElementById('shiftType').value;
-            const tipsCoefficient = parseFloat(document.getElementById('tipsCoefficient').value) || 19;
-            
-            const totalHours = hours + holidayHours;
-            
-            let salary = 0;
-            let tips = 0;
-            let holidayPayment = 0;
-
-            if (shiftType === 'AA') {
-                salary = rate * 1.3 * 0.87 * hours;
-                tips = points * tipsCoefficient * totalHours;
-            } 
-            else if (shiftType === 'EE') {
-                salary = (rate * 1.3 * 0.87 * hours) + (rate * 0.2 * (5 / 6) * 0.87 * hours * 0.8);
-                tips = points * tipsCoefficient * totalHours;
-            }
-            else if (shiftType === 'DD') {
-                salary = (rate * 1.3 * 0.87 * hours) + (rate * 0.2 * (5 / 6) * 0.87 * hours * 0.8);
-                tips = points * tipsCoefficient * totalHours;
-            }
-            
-            if (holidayHours > 0) {
-                holidayPayment = rate * 0.87 * holidayHours;
-            }
-            
-            document.getElementById('result').innerHTML = `
-                <p><strong>З (${hours}ч):</strong> ${salary.toFixed(2)} тг</p>
-                ${holidayHours > 0 ? `<p><strong>П (${holidayHours}ч):</strong> ${holidayPayment.toFixed(2)} тг</p>` : ''}
-                <p><strong>Ч (${totalHours}ч):</strong> ${tips.toFixed(2)} тг</p>
-                <p><strong>И:</strong> ${(salary + holidayPayment + tips).toFixed(2)} тг</p>
-                <p><small>КЧ: ${tipsCoefficient} (19)</small></p>
-            `;
-        }
-    </script>
+<section class="panel" aria-labelledby="month-name">
+<div class="row between"><h2 id="month-name"></h2><span id="month-hours" class="muted"></span></div>
+<div class="fields top-gap">
+<label class="field"><span>Категория</span><select id="category"></select></label>
+<label class="field"><span>Коэффициент чаевых</span><input id="coefficient" type="number" min="0" max="10000" step="any" inputmode="decimal" placeholder="19"></label>
+</div>
+<p class="hint top-gap">Настройки этих полей действуют только на выбранный месяц. Как в оригинале, пустой или нулевой коэффициент означает 19.</p>
+<div class="mode top-gap" aria-label="Откуда берём часы"><button id="mode-hours" type="button">Итоги по часам</button><button id="mode-calendar" type="button">Смены по дням</button></div>
+<div id="hour-panel" class="top-gap">
+<p class="hint">Обычные часы указывай без праздничных. В сумме для чаевых учитываются оба вида часов.</p>
+<div id="hour-fields" class="hour-grid top-gap">
+<span>Смена</span><span>Обычные часы</span><span>Праздничные часы</span>
+</div>
+</div>
+<div id="day-panel" class="top-gap" hidden>
+<p class="hint">Выбери дату, укажи смену и часы. Календарь с итогами по часам не суммируется: в расчёт идёт выбранный режим.</p>
+<div id="days" class="calendar" aria-label="Дни месяца"></div>
+<form id="day-form" class="soft" hidden>
+<h3 id="day-title"></h3>
+<div class="calendarEdit top-gap">
+<label class="field"><span>Тип смены</span><select id="day-shift"><option>AA</option><option>EE</option><option>DD</option></select></label>
+<label class="field"><span>Обычные часы</span><input id="day-hours" type="number" min="0" max="24" step="any" inputmode="decimal" required></label>
+<label class="field"><span>Праздничные часы</span><input id="day-holiday" type="number" min="0" max="24" step="any" inputmode="decimal" required></label>
+<button class="primary">Сохранить день</button><button id="clear-day" type="button">Убрать смену</button>
+</div><p id="day-note" class="hint"></p>
+</form>
+</div>
+<div class="editor">
+<h3>Как получилась сумма</h3>
+<dl class="lineitems" aria-live="polite"><dt>Оплата обычных часов</dt><dd id="pay-base"></dd><dt>Доплата за EE и DD</dt><dd id="pay-night"></dd><dt>Праздничные часы</dt><dd id="pay-holiday"></dd><dt>Чаевые</dt><dd id="pay-tips"></dd><dt id="round-label" hidden>Округление</dt><dd id="pay-round" hidden></dd><dt class="total">План за месяц</dt><dd id="pay-total" class="total"></dd></dl>
+<div class="fields top-gap"><label class="field"><span>Факт · получено за месяц</span><input id="actual" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" placeholder="Не введён"></label><div><strong id="delta">—</strong><p class="hint">Факт минус план</p></div></div>
+</div>
+</section>
+<details class="panel"><summary>Формулы и хранение данных</summary><p class="hint top-gap">Ставки, баллы и коэффициенты перенесены без изменений. EE и DD считаются одинаково, как раньше. План месяца округляется до сотых после сложения начислений; годовой план складывается из месячных итогов. Обозначение валюты меняет только подпись, не сумму. Расчёт оценочный, это не расчётный лист работодателя.</p><p class="hint">Введённые часы и выплаты не отправляются на сервер. Записи сохраняются только в этом браузере и не переносятся автоматически на другое устройство.</p></details>
+<footer id="storage" class="hint" role="status"></footer>
+</main>
+<script id="pay-model">
+const PayModel = (() => {
+  const shifts = ['AA','EE','DD'];
+  const rates = {TR1:[336,5],D3:[366,7],D2:[403,9],D1:[444,11],I3:[469,12],I2:[518,14],I1:[598,16]};
+  const n=(v,max=1000000000)=>{if(v===''||v==null||!Number.isFinite(Number(v)))return 0;return Math.max(0,Math.min(max,Number(v)))};
+  const cents=v=>Math.round(Number(v.toFixed(2))*100);
+  const blankRows=()=>Object.fromEntries(shifts.map(s=>[s,{h:0,p:0}]));
+  const blankMonth=()=>({category:'TR1',coefficient:19,mode:'hours',rows:blankRows(),days:{},actual:null});
+  const rowsFor=m=>{
+    if(m.mode!=='calendar')return Object.fromEntries(shifts.map(s=>[s,{h:n(m.rows?.[s]?.h,744),p:n(m.rows?.[s]?.p,744)}]));
+    const rows=blankRows();
+    for(const d of Object.values(m.days||{}))if(d&&shifts.includes(d.shift)){
+      rows[d.shift].h+=n(d.h,24);rows[d.shift].p+=n(d.p,24);
+    }
+    return rows;
+  };
+  const month=m=>{
+    const rows=rowsFor(m),[r,pts]=rates[m.category]||rates.TR1,k=n(m.coefficient,10000)||19;
+    let base=0,night=0,holiday=0,tips=0,hours=0;
+    for(const s of shifts){
+      const {h,p}=rows[s];hours+=h+p;
+      base+=r*1.3*0.87*h;
+      if(s!=='AA')night+=r*0.2*(5/6)*0.87*h*0.8;
+      holiday+=r*0.87*p;tips+=pts*k*(h+p);
+    }
+    const total=cents(base+night+holiday+tips),vals={base:cents(base),night:cents(night),holiday:cents(holiday),tips:cents(tips)};
+    return {...vals,round:total-vals.base-vals.night-vals.holiday-vals.tips,total,hours};
+  };
+  const year=months=>{
+    const entries=Array.from({length:12},(_,i)=>{
+      const m=months?.[i]||blankMonth(), x=month(m);
+      return {plan:x.hours>0?x.total:null,actual:m.actual==null||m.actual===''?null:cents(n(m.actual))};
+    });
+    const planned=entries.filter(x=>x.plan!=null), actual=entries.filter(x=>x.actual!=null);
+    const sum=(rows,k)=>rows.reduce((s,x)=>s+x[k],0);
+    const known=entries.map(x=>x.actual??x.plan).filter(x=>x!=null);
+    const knownSum=known.reduce((s,x)=>s+x,0);
+    return {entries,plan:sum(planned,'plan'),actual:sum(actual,'actual'),planCount:planned.length,actualCount:actual.length,knownCount:known.length,forecast:known.length?Math.round(knownSum*12/known.length):null,knownSum};
+  };
+  const monthGrid=(y,m)=>({first:(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7,count:new Date(Date.UTC(y,m+1,0)).getUTCDate()});
+  return {shifts,rates,n,blankMonth,month,year,monthGrid};
+})();
+</script>
+<script>
+(() => {
+'use strict';
+const q=id=>document.getElementById(id);
+const P=PayModel, units=['тг','₽','₸'],unitFormat=new Intl.NumberFormat('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
+const hourFormat=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
+const names=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const key='salary-calendar-v2';
+let storageOK=true,data={years:{},unit:'тг'},now=new Date(),Y=now.getFullYear(),M=now.getMonth(),day=null;
+try{const old=JSON.parse(localStorage.getItem(key)||'null');if(old&&old.years&&typeof old.years==='object'){data=old;if(!units.includes(data.unit))data.unit='тг';}}catch{storageOK=false;}
+const currentYear=()=>data.years[Y]||{};
+const current=()=>currentYear()[M]||P.blankMonth();
+const save=()=>{
+  try{localStorage.setItem(key,JSON.stringify(data));storageOK=true;}catch{storageOK=false;}
+  q('storage').textContent=storageOK?'Данные сохраняются в этом браузере.':'Браузер не сохранил запись. Данные останутся только до закрытия страницы.';
+};
+const update=(fn)=>{
+  const m=current(); fn(m);
+  data.years[Y] ||= {}; data.years[Y][M]=m;
+  save();
+};
+const cash=x=>x==null?'—':unitFormat.format(x/100)+' '+data.unit;
+const signed=x=>x>0?'+'+cash(x):cash(x);
+const numVal=x=>x==null?'':String(x);
+const btn=(s,id,pressed)=>'<button type="button" class="month" data-month="'+id+'" aria-pressed="'+pressed+'"><strong>'+names[id]+'</strong><small>'+s+'</small></button>';
+q('category').innerHTML=Object.keys(P.rates).map(k=>'<option>'+k+'</option>').join('');
+for(const s of P.shifts){
+ const f=q('hour-fields');
+ f.insertAdjacentHTML('beforeend','<strong>'+s+'</strong><input type="number" inputmode="decimal" min="0" max="744" step="any" id="'+s+'-h" aria-label="'+s+': обычные часы" placeholder="0"><input type="number" inputmode="decimal" min="0" max="744" step="any" id="'+s+'-p" aria-label="'+s+': праздничные часы" placeholder="0">');
+ for(const k of ['h','p'])q(s+'-'+k).addEventListener('input',e=>{if(!e.target.validity.valid)return;update(m=>{m.rows[s][k]=P.n(e.target.value,744)});summary();});
+}
+function summary(){
+ const m=current(),p=P.month(m),y=P.year(currentYear());
+ q('year-plan').textContent=cash(y.planCount?y.plan:null);
+ q('year-actual').textContent=cash(y.actualCount?y.actual:null);
+ q('year-forecast').textContent=cash(y.forecast);
+ q('forecast-note').textContent=y.knownCount===0?'Заполни хотя бы один месяц. Прогноз не учитывает отпускные, премии и другие выплаты, которых нет в исходной формуле.':
+   'Данные есть за '+y.knownCount+' из 12 мес. Для заполненных месяцев берём факт, где он указан, иначе план. '+(y.knownCount<12?'Остальные месяцы оценены по среднему заполненных.':'Пустых месяцев нет.');
+ for(const k of ['base','night','holiday','tips','total'])q('pay-'+k).textContent=cash(p[k]);
+ q('round-label').hidden=q('pay-round').hidden=!p.round;
+ q('pay-round').textContent=signed(p.round);
+ q('month-hours').textContent=hourFormat.format(p.hours)+' ч учтено';
+ const a=m.actual==null?null:Math.round(P.n(m.actual)*100),delta=a==null||!p.hours?null:a-p.total;
+ q('delta').textContent=signed(delta);q('delta').className=delta<0?'negative':delta>0?'positive':'';
+ if(!q('months').childElementCount){
+  q('months').innerHTML=y.entries.map((x,i)=>btn('',i,i===M)).join('');
+ }
+ for(const [i,x] of y.entries.entries()){
+  const b=q('months').children[i];
+  b.setAttribute('aria-pressed',i===M?'true':'false');
+  b.querySelector('small').textContent=x.actual!=null?'Факт '+cash(x.actual):x.plan!=null?'План '+cash(x.plan):'Не заполнен';
+ }
+}
+function drawDays(){
+ const m=current(),{first,count}=P.monthGrid(Y,M),out=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(s=>'<span class="dayhead">'+s+'</span>');
+ for(let i=0;i<first;i++)out.push('<span aria-hidden="true"></span>');
+ for(let i=1;i<=count;i++){
+  const saved=m.days?.[i],kind=P.shifts.includes(saved?.shift)?saved.shift:'';
+  const label=kind?' · '+kind+' · '+hourFormat.format(P.n(saved.h,24)+P.n(saved.p,24))+' ч':'';
+  out.push('<button type="button" class="day" data-day="'+i+'" data-kind="'+kind+'" aria-label="'+i+' '+names[M]+label+'" aria-pressed="'+(i===day)+'">'+i+(kind?'<small>'+kind+'</small>':'')+'</button>');
+ }
+ q('days').innerHTML=out.join('');
+}
+function openDay(d){
+ day=d;const row=current().days?.[day];
+ q('day-form').hidden=false;q('day-title').textContent=String(day).padStart(2,'0')+'.'+String(M+1).padStart(2,'0')+'.'+Y;
+ q('day-shift').value=P.shifts.includes(row?.shift)?row.shift:'AA';
+ q('day-hours').value=row?.h??12;q('day-holiday').value=row?.p??0;
+ q('clear-day').disabled=!row;q('day-note').textContent='';drawDays();
+}
+function show(){
+ const m=current(),cal=m.mode==='calendar';
+ q('year').value=Y;q('unit').value=data.unit;q('month-name').textContent=names[M]+' '+Y;
+ q('category').value=P.rates[m.category]?m.category:'TR1';
+ q('coefficient').value=numVal(m.coefficient);
+ q('actual').value=numVal(m.actual);
+ q('mode-hours').setAttribute('aria-pressed',!cal);q('mode-calendar').setAttribute('aria-pressed',cal);
+ q('hour-panel').hidden=cal;q('day-panel').hidden=!cal;q('day-form').hidden=true;day=null;
+ for(const s of P.shifts)for(const k of ['h','p'])q(s+'-'+k).value=m.rows?.[s]?.[k]||'';
+ if(cal)drawDays();summary();
+}
+q('months').addEventListener('click',e=>{const b=e.target.closest('[data-month]');if(b){M=+b.dataset.month;show();}});
+q('year').addEventListener('change',e=>{const v=Number(e.target.value);if(Number.isInteger(v)&&v>=2000&&v<=2099)Y=v;show();});
+q('unit').addEventListener('change',e=>{if(units.includes(e.target.value)){data.unit=e.target.value;save();summary();}});
+q('category').addEventListener('change',e=>{if(P.rates[e.target.value]){update(m=>m.category=e.target.value);summary();}});
+q('coefficient').addEventListener('input',e=>{if(e.target.validity.valid){update(m=>m.coefficient=e.target.value===''?'':P.n(e.target.value,10000));summary();}});
+q('actual').addEventListener('input',e=>{if(e.target.validity.valid){update(m=>m.actual=e.target.value===''?null:P.n(e.target.value));summary();}});
+for(const v of ['hours','calendar'])q('mode-'+v).addEventListener('click',()=>{if(current().mode!==v){update(m=>m.mode=v);show();}});
+q('days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(b)openDay(+b.dataset.day);});
+q('day-form').addEventListener('submit',e=>{
+ e.preventDefault();if(day==null)return;
+ const h=P.n(q('day-hours').value,24),p=P.n(q('day-holiday').value,24),shift=q('day-shift').value;
+ if(h+p>24){q('day-note').textContent='Обычные и праздничные часы вместе не должны превышать 24.';return;}
+ if(h+p===0){q('day-note').textContent='Укажи часы или нажми «Убрать смену».';return;}
+ update(m=>m.days[day]={h,p,shift});summary();openDay(day);q('day-note').textContent='День сохранён.';
+});
+q('clear-day').addEventListener('click',()=>{if(day!=null){update(m=>delete m.days[day]);summary();openDay(day);q('day-note').textContent='Смена убрана.';}});
+q('storage').textContent=storageOK?'Данные сохраняются в этом браузере.':'Локальное хранилище недоступно.';
+show();
+})();
+</script>
 </body>
 </html>

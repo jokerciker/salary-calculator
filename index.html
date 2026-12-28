@@ -89,7 +89,7 @@ details>summary{min-height:44px;display:list-item;align-content:center;cursor:po
 <script id="pay-model">
 const PayModel = (() => {
   const shifts = ['AA','EE','DD'];
-  const rates = {TR1:[336,5],D3:[366,7],D2:[403,9],D1:[444,11],I3:[469,12],I2:[518,14],I1:[598,16]};
+  const rates = {TR1:[340,4],TR2:[374,5],D3:[366,7],D2:[403,9],D1:[444,11],I3:[469,12],I2:[518,14],I1:[598,16]};
   const n=(v,max=1000000000)=>{if(v===''||v==null||!Number.isFinite(Number(v)))return 0;return Math.max(0,Math.min(max,Number(v)))};
   const cents=v=>Math.round(Number(v.toFixed(2))*100);
   const blankRows=()=>Object.fromEntries(shifts.map(s=>[s,{h:0,p:0}]));
